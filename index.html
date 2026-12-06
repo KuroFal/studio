@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilingual Websites — EN / 中文 — Design &amp; Build</title>
+<meta name="description" content="Custom bilingual websites that switch fully between English and Chinese. Design, build and deploy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf8; --bg2:#f2efea; --ink:#15130f; --ink2:#413b33; --muted:#787065;
+  --line:#e2ddd4; --accent:#1f4d3f; --accent2:#2d6b57; --sand:#d9cfbf;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --cjk:'Noto Sans SC',sans-serif;
+  --maxw:1120px; --r:12px;
+}
+html[lang="zh"] body{font-family:var(--cjk),var(--sans)}
+html[lang="zh"] .serif{font-family:var(--cjk);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.1}
+
+header{position:sticky;top:0;z-index:50;background:rgba(251,250,248,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.stuck{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.logo .mk{width:28px;height:28px;border-radius:7px;background:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.logo .mk span{color:#fff;font-family:var(--serif);font-size:1rem;line-height:1}
+.logo b{font-family:var(--serif);font-size:1.16rem;font-weight:400;white-space:nowrap}
+.nlinks{display:flex;gap:28px;align-items:center}
+.nlinks a{color:var(--ink2);text-decoration:none;font-size:.885rem;font-weight:500;transition:color .2s;white-space:nowrap}
+.nlinks a:hover{color:var(--accent)}
+.nr{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.lang button{background:none;border:0;color:var(--muted);font-family:var(--sans);padding:6px 12px;font-size:.755rem;font-weight:600;letter-spacing:.07em;cursor:pointer;transition:.2s}
+.lang button.on{background:var(--accent);color:#fff}
+.lang button:not(.on):hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 21px;border-radius:999px;font-size:.845rem;font-weight:600;border:1px solid var(--accent);cursor:pointer;font-family:inherit;transition:.22s;white-space:nowrap}
+.btn:hover{background:var(--accent2);border-color:var(--accent2);transform:translateY(-1px)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.o:hover{background:#fff;border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.mb{display:none;background:none;border:0;cursor:pointer;padding:7px}
+.mb span{display:block;width:20px;height:1.6px;background:var(--ink);margin:5px 0}
+
+.hero{padding:82px 0 70px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(31,77,63,.09),transparent 68%);top:-260px;right:-180px}
+.hgrid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.785rem;color:var(--ink2);font-weight:500;margin-bottom:22px}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block;flex-shrink:0}
+h1{font-size:clamp(2.5rem,5.6vw,4.05rem);margin-bottom:20px}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:1.07rem;color:var(--ink2);max-width:31rem;margin-bottom:30px}
+.hcta{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:34px}
+.trust{display:flex;gap:30px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}
+.trust div b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--accent);line-height:1}
+.trust div span{font-size:.78rem;color:var(--muted);margin-top:5px;display:block}
+
+.swap{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 18px 44px -24px rgba(21,19,15,.25)}
+.swaph{display:flex;align-items:center;gap:7px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--sand)}
+.swaph .u{margin-left:8px;font-size:.73rem;color:var(--muted);font-family:ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.swapb{display:grid;gap:13px}
+.sl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;background:var(--bg2);border-radius:8px}
+.sl .k{font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.07em;text-transform:uppercase;flex-shrink:0}
+.sl .v{font-size:.935rem;font-weight:500;text-align:right}
+.swapn{margin-top:15px;font-size:.78rem;color:var(--muted);text-align:center;line-height:1.5}
+
+section{padding:88px 0}
+.alt{background:var(--bg2)}
+.sh{max-width:38rem;margin-bottom:46px}
+.sh .tag{font-size:.755rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:13px;display:block}
+html[lang="zh"] .sh .tag{text-transform:none;letter-spacing:.2em}
+.sh h2{font-size:clamp(1.9rem,3.7vw,2.7rem);margin-bottom:14px}
+.sh p{color:var(--muted);font-size:1.01rem}
+
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.work{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:.28s}
+.work:hover{transform:translateY(-4px);box-shadow:0 22px 48px -26px rgba(21,19,15,.32);border-color:var(--sand)}
+.work .shot{aspect-ratio:16/10;overflow:hidden;background:var(--bg2);position:relative}
+.work .shot svg{width:100%;height:100%;display:block}
+.work .meta{padding:20px;flex:1;display:flex;flex-direction:column}
+.work .cat{font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+html[lang="zh"] .work .cat{text-transform:none;letter-spacing:.17em}
+.work h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin-bottom:7px}
+html[lang="zh"] .work h3{font-family:var(--cjk);font-weight:600;font-size:1.16rem}
+.work p{color:var(--muted);font-size:.89rem;flex:1}
+.work .go{margin-top:14px;font-size:.845rem;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:6px}
+.work.soon{pointer-events:none;opacity:.6}
+.work.soon .go{color:var(--muted)}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tier{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.tier.hi{border-color:var(--accent);box-shadow:0 18px 44px -26px rgba(31,77,63,.4);position:relative}
+.tier.hi::after{content:attr(data-badge);position:absolute;top:-11px;left:28px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+html[lang="zh"] .tier.hi::after{text-transform:none;letter-spacing:.14em}
+.tier h3{font-family:var(--serif);font-size:1.4rem;font-weight:400;margin-bottom:6px}
+html[lang="zh"] .tier h3{font-family:var(--cjk);font-weight:600;font-size:1.22rem}
+.tier .pr{font-family:var(--serif);font-size:2.1rem;color:var(--accent);margin-bottom:5px;line-height:1}
+.tier .wd{font-size:.8rem;color:var(--muted);margin-bottom:19px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.tier ul{list-style:none;flex:1;display:grid;gap:10px}
+.tier li{font-size:.885rem;color:var(--ink2);display:flex;gap:9px;align-items:flex-start}
+.tier li::before{content:'';width:15px;height:15px;border-radius:50%;background:rgba(31,77,63,.1);flex-shrink:0;margin-top:4px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f4d3f' stroke-width='3.4'%3E%3Cpath d='M5 13l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  background-size:10px;background-repeat:no-repeat;background-position:center}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{counter-increment:s}
+.step .n{font-family:var(--serif);font-size:2.4rem;color:var(--sand);line-height:1;margin-bottom:11px}
+.step .n::before{content:'0' counter(s)}
+.step h3{font-size:1.04rem;font-weight:600;margin-bottom:6px}
+.step p{font-size:.875rem;color:var(--muted)}
+
+.cta{text-align:center;background:var(--accent);color:#fff;border-radius:18px;padding:62px 32px;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 68%);top:-200px;left:-120px}
+.cta h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:13px;position:relative}
+.cta p{color:rgba(255,255,255,.82);max-width:33rem;margin:0 auto 28px;position:relative}
+.cta .btn{background:#fff;color:var(--accent);border-color:#fff;position:relative}
+.cta .btn:hover{background:var(--bg2);border-color:var(--bg2);color:var(--accent)}
+
+footer{padding:44px 0;border-top:1px solid var(--line)}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.845rem;align-items:center}
+.fb a{color:var(--muted);text-decoration:none}.fb a:hover{color:var(--accent)}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hgrid{grid-template-columns:1fr;gap:40px}
+  .tiers,.steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .nlinks{position:fixed;inset:70px 0 auto 0;background:var(--bg);flex-direction:column;padding:24px;gap:17px;border-bottom:1px solid var(--line);display:none}
+  .nlinks.open{display:flex}
+  .mb{display:block}
+  .nav .btn{display:none}
+  section{padding:62px 0}
+  .tiers,.steps{grid-template-columns:1fr}
+  .cta{padding:44px 22px}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mk"><span>字</span></span><b data-i="logo">Bilingual Web Studio</b></a>
+    <nav class="nlinks" id="nv">
+      <a href="#work" data-i="n1">Work</a>
+      <a href="#pricing" data-i="n2">Pricing</a>
+      <a href="#how" data-i="n3">Process</a>
+    </nav>
+    <div class="nr">
+      <div class="lang">
+        <button id="bEN" class="on" onclick="setLang('en')">EN</button>
+        <button id="bZH" onclick="setLang('zh')">中文</button>
+      </div>
+      <a href="#contact" class="btn" data-i="cta">Start a project</a>
+      <button class="mb" onclick="document.getElementById('nv').classList.toggle('open')" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <span class="pill"><i></i><span data-i="pill">Available for new projects</span></span>
+      <h1 class="serif"><span data-i="h1a">Websites that speak</span> <em data-i="h1b">both languages.</em></h1>
+      <p class="lede" data-i="lede">Not a translate widget bolted on at the end. Every heading, every product description, every form error — written and built in English and 中文 from the first line of code.</p>
+      <div class="hcta">
+        <a href="#work" class="btn" data-i="c1">See live work</a>
+        <a href="#pricing" class="btn o" data-i="c2">Pricing</a>
+      </div>
+      <div class="trust">
+        <div><b>2</b><span data-i="t1">Languages, fully</span></div>
+        <div><b>3–7</b><span data-i="t2">Days delivery</span></div>
+        <div><b>100%</b><span data-i="t3">Mobile responsive</span></div>
+      </div>
+    </div>
+    <div class="swap">
+      <div class="swaph">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="u" id="url">yoursite.com/en</span>
+      </div>
+      <div class="swapb">
+        <div class="sl"><span class="k" data-i="k1">Heading</span><span class="v" id="d1">Fire, smoke, and the slow hour.</span></div>
+        <div class="sl"><span class="k" data-i="k2">Product</span><span class="v" id="d2">Smoked eggplant, black vinegar</span></div>
+        <div class="sl"><span class="k" data-i="k3">Button</span><span class="v" id="d3">Reserve a seat</span></div>
+        <div class="sl"><span class="k" data-i="k4">Form error</span><span class="v" id="d4">Please enter a valid phone number</span></div>
+      </div>
+      <p class="swapn" data-i="swapn">↑ Press 中文 above. Everything changes — including this panel.</p>
+    </div>
+  </div>
+</div>
+
+<section id="work" class="alt">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="tag" data-i="wTag">Selected work</span>
+      <h2 class="serif" data-i="wT">Open them. Switch the language.</h2>
+      <p data-i="wP">Live, working sites — not mockups. Forms validate, filters filter, and the language toggle changes every word on the page.</p>
+    </div>
+    <div class="works rv" id="works"></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="tag" data-i="pTag">Pricing</span>
+      <h2 class="serif" data-i="pT">Clear tiers, no surprises.</h2>
+      <p data-i="pP">Every tier includes both languages, mobile layouts and deployment. Revisions included.</p>
+    </div>
+    <div class="tiers rv" id="tiers"></div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="tag" data-i="hTag">Process</span>
+      <h2 class="serif" data-i="hT">Four steps, no mystery.</h2>
+    </div>
+    <div class="steps rv" id="steps"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta rv">
+      <h2 class="serif" data-i="cT">Tell me what you need built.</h2>
+      <p data-i="cP">Send your content, your logo and a site you like the look of. You'll have a first version within days.</p>
+      <a href="https://www.fiverr.com/" class="btn" data-i="cB">Start a project</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fb">
+    <span data-i="fc">© 2026 — Bilingual website design &amp; development</span>
+    <span><a href="#top" data-i="fp">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+const WORK=[
+ {u:'restaurant/',g:1,en:['Hospitality','Hearth &amp; Ember','Twelve-seat restaurant. Filterable menu, validated reservation form with closed-day rules, and a full EN/中文 menu — every dish name and description in both.'],
+  zh:['餐饮','炉焰','十二座餐厅。可筛选菜单、带休息日校验的预订表单，中英双语完整菜单——每道菜名与描述皆双语。']},
+ {soon:1,g:2,en:['Professional services','Clinic &amp; consultancy','Appointment booking, team profiles, service pages.'],
+  zh:['专业服务','诊所与咨询','预约挂号、团队介绍、服务页面。']},
+ {soon:1,g:3,en:['Retail','Online store','Product grid, cart, checkout, order confirmation.'],
+  zh:['零售','在线商店','产品列表、购物车、结账、订单确认。']}
+];
+const TIERS=[
+ {p:'$80',en:['Starter','3 days','One-page site','Both languages','Mobile responsive','Contact form','1 revision'],
+  zh:['入门','3 天','单页网站','中英双语','移动端适配','联系表单','1 次修改']},
+ {hi:1,p:'$180',en:['Standard','5 days','Up to 5 pages','Both languages','Mobile responsive','Forms + validation','Basic SEO','3 revisions'],
+  zh:['标准','5 天','最多 5 个页面','中英双语','移动端适配','表单与校验','基础 SEO','3 次修改']},
+ {p:'$400',en:['Complete','7 days','Up to 10 pages','Both languages','Database + admin panel','Payments (Stripe)','Email notifications','SEO + deployment','Unlimited revisions'],
+  zh:['完整','7 天','最多 10 个页面','中英双语','数据库与后台','支付（Stripe）','邮件通知','SEO 与上线部署','不限次修改']}
+];
+const STEPS=[
+ {en:['Brief','You send content, logo and a reference site you like.'],zh:['沟通需求','您提供文案、logo 和喜欢的参考网站。']},
+ {en:['Design','I send a first version. You tell me what to change.'],zh:['设计','我交付初版，您提出修改意见。']},
+ {en:['Build','Both languages, mobile layouts, forms, everything wired up.'],zh:['开发','双语、移动端、表单，全部打通。']},
+ {en:['Launch','Deployed to your domain. Source files are yours.'],zh:['上线','部署到您的域名，源码归您所有。']}
+];
+const DEMO={
+ en:{u:'yoursite.com/en',d1:'Fire, smoke, and the slow hour.',d2:'Smoked eggplant, black vinegar',d3:'Reserve a seat',d4:'Please enter a valid phone number'},
+ zh:{u:'yoursite.com/zh',d1:'炭火、烟气，与慢下来的时光。',d2:'烟熏茄子 · 陈醋',d3:'预订座位',d4:'请填写有效的联系电话'}
+};
+const T={
+ en:{logo:'Bilingual Web Studio',n1:'Work',n2:'Pricing',n3:'Process',cta:'Start a project',
+  pill:'Available for new projects',h1a:'Websites that speak',h1b:'both languages.',
+  lede:'Not a translate widget bolted on at the end. Every heading, every product description, every form error — written and built in English and 中文 from the first line of code.',
+  c1:'See live work',c2:'Pricing',t1:'Languages, fully',t2:'Days delivery',t3:'Mobile responsive',
+  k1:'Heading',k2:'Product',k3:'Button',k4:'Form error',
+  swapn:'↑ Press 中文 above. Everything changes — including this panel.',
+  wTag:'Selected work',wT:'Open them. Switch the language.',
+  wP:'Live, working sites — not mockups. Forms validate, filters filter, and the language toggle changes every word on the page.',
+  pTag:'Pricing',pT:'Clear tiers, no surprises.',pP:'Every tier includes both languages, mobile layouts and deployment. Revisions included.',
+  hTag:'Process',hT:'Four steps, no mystery.',
+  cT:'Tell me what you need built.',cP:'Send your content, your logo and a site you like the look of. You’ll have a first version within days.',cB:'Start a project',
+  fc:'© 2026 — Bilingual website design &amp; development',fp:'Back to top',
+  view:'View live site',soon:'Coming soon',pop:'Most popular'},
+ zh:{logo:'双语网站工作室',n1:'作品',n2:'价格',n3:'流程',cta:'开始项目',
+  pill:'正在接受新项目',h1a:'会说两种语言的',h1b:'网站。',
+  lede:'不是最后加个翻译插件。每一个标题、每一段产品描述、每一条表单提示，从第一行代码起就以中英文双语写成。',
+  c1:'查看在线作品',c2:'价格',t1:'完整双语',t2:'天交付',t3:'移动端适配',
+  k1:'标题',k2:'产品',k3:'按钮',k4:'表单提示',
+  swapn:'↑ 点击上方 EN。所有内容都会切换——包括这个面板。',
+  wTag:'精选作品',wT:'打开它们，切换语言。',
+  wP:'真实可用的网站，不是效果图。表单会校验，筛选会生效，语言切换会改变页面上的每一个字。',
+  pTag:'价格',pT:'清晰分档，没有隐藏费用。',pP:'每一档都包含双语、移动端适配与上线部署，并含修改次数。',
+  hTag:'流程',hT:'四个步骤，清清楚楚。',
+  cT:'告诉我您需要什么。',cP:'发来您的文案、logo，以及一个您喜欢的参考网站。几天内就能看到初版。',cB:'开始项目',
+  fc:'© 2026 — 双语网站设计与开发',fp:'回到顶部',
+  view:'查看在线作品',soon:'即将上线',pop:'最受欢迎'}
+};
+let L='en';
+function shot(g){
+ var A=['#1f4d3f','#2d6b57','#3a5a4c'],B=['#d9cfbf','#e8e0d3','#cfc3b0'];
+ var a=A[(g-1)%3],b=B[(g-1)%3];
+ return '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">'
+  +'<defs><linearGradient id="w'+g+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="'+b+'"/><stop offset="100%" stop-color="#f2efea"/></linearGradient></defs>'
+  +'<rect width="320" height="200" fill="url(#w'+g+')"/>'
+  +'<rect x="0" y="0" width="320" height="26" fill="#fff" opacity=".9"/>'
+  +'<circle cx="14" cy="13" r="3.2" fill="'+a+'" opacity=".35"/><circle cx="25" cy="13" r="3.2" fill="'+a+'" opacity=".22"/><circle cx="36" cy="13" r="3.2" fill="'+a+'" opacity=".15"/>'
+  +'<rect x="20" y="46" width="118" height="11" rx="3" fill="'+a+'" opacity=".82"/>'
+  +'<rect x="20" y="64" width="86" height="7" rx="3" fill="'+a+'" opacity=".4"/>'
+  +'<rect x="20" y="78" width="100" height="7" rx="3" fill="'+a+'" opacity=".28"/>'
+  +'<rect x="20" y="98" width="52" height="17" rx="8" fill="'+a+'"/>'
+  +'<rect x="166" y="44" width="134" height="92" rx="7" fill="#fff" opacity=".82"/>'
+  +'<rect x="178" y="58" width="56" height="6" rx="3" fill="'+a+'" opacity=".45"/>'
+  +'<rect x="178" y="72" width="92" height="5" rx="2.5" fill="'+a+'" opacity=".26"/>'
+  +'<rect x="178" y="84" width="78" height="5" rx="2.5" fill="'+a+'" opacity=".26"/>'
+  +'<rect x="178" y="104" width="44" height="14" rx="7" fill="'+a+'" opacity=".6"/>'
+  +'<rect x="20" y="150" width="280" height="34" rx="7" fill="#fff" opacity=".6"/>'
+  +'</svg>';
+}
+function render(){
+ var t=T[L];
+ document.getElementById('works').innerHTML=WORK.map(function(w){
+   var x=w[L];
+   return '<a class="work'+(w.soon?' soon':'')+'" href="'+(w.soon?'#work':w.u)+'">'
+    +'<div class="shot">'+shot(w.g)+'</div><div class="meta"><div class="cat">'+x[0]+'</div>'
+    +'<h3>'+x[1]+'</h3><p>'+x[2]+'</p>'
+    +'<div class="go">'+(w.soon?t.soon:t.view+' →')+'</div></div></a>';
+ }).join('');
+ document.getElementById('tiers').innerHTML=TIERS.map(function(tr){
+   var x=tr[L];
+   return '<div class="tier'+(tr.hi?' hi':'')+'"'+(tr.hi?' data-badge="'+t.pop+'"':'')+'>'
+    +'<h3>'+x[0]+'</h3><div class="pr">'+tr.p+'</div><div class="wd">'+x[1]+'</div>'
+    +'<ul>'+x.slice(2).map(function(li){return '<li>'+li+'</li>';}).join('')+'</ul></div>';
+ }).join('');
+ document.getElementById('steps').innerHTML=STEPS.map(function(s){
+   var x=s[L];
+   return '<div class="step"><div class="n"></div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>';
+ }).join('');
+ var d=DEMO[L];
+ document.getElementById('url').textContent=d.u;
+ ['d1','d2','d3','d4'].forEach(function(k){document.getElementById(k).textContent=d[k];});
+}
+function setLang(l){
+ L=l;
+ document.documentElement.lang=(l==='zh'?'zh':'en');
+ document.getElementById('bEN').classList.toggle('on',l==='en');
+ document.getElementById('bZH').classList.toggle('on',l==='zh');
+ document.querySelectorAll('[data-i]').forEach(function(el){
+   var k=el.getAttribute('data-i'); if(T[l][k]!==undefined) el.innerHTML=T[l][k];
+ });
+ document.title=(l==='zh')?'双语网站 EN / 中文 — 设计与开发':'Bilingual Websites — EN / 中文 — Design & Build';
+ render();
+ try{localStorage.setItem('bw_lang',l)}catch(e){}
+}
+addEventListener('scroll',function(){document.getElementById('hd').classList.toggle('stuck',scrollY>10)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+document.querySelectorAll('.nlinks a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('nv').classList.remove('open')})});
+(function(){var s=null;try{s=localStorage.getItem('bw_lang')}catch(e){}setLang(s==='zh'?'zh':'en');})();
+</script>
+</body>
+</html>

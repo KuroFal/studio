@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Ember 炉焰 — Bilingual Restaurant Website Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0c0b; --ink-2:#171512; --ink-3:#201c18;
+  --cream:#f4efe6; --cream-dim:#c9bfae; --muted:#8c8275;
+  --amber:#d9a441; --amber-soft:#e8c47c; --rust:#a8502f;
+  --line:rgba(244,239,230,.12);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --cjk:'Noto Serif SC',serif;
+  --r:14px;
+  --maxw:1180px;
+}
+html[lang="zh"]{ --serif:'Noto Serif SC',serif; }
+html[lang="zh"] .sans{ font-family:'Noto Serif SC',var(--sans); }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink); color:var(--cream);
+  font-family:var(--sans); font-weight:300; line-height:1.65;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;letter-spacing:-.01em}
+
+/* ---------- nav ---------- */
+header{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(13,12,11,.72);
+  border-bottom:1px solid transparent;transition:border-color .3s, background .3s;
+}
+header.stuck{border-bottom-color:var(--line);background:rgba(13,12,11,.92)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--cream);flex-shrink:0}
+.brand svg{width:30px;height:30px;flex-shrink:0}
+.brand b{font-family:var(--serif);font-size:1.26rem;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.navlinks{display:flex;gap:30px;align-items:center}
+.navlinks a{
+  color:var(--cream-dim);text-decoration:none;font-size:.855rem;letter-spacing:.055em;
+  text-transform:uppercase;font-weight:400;position:relative;padding:4px 0;transition:color .2s;white-space:nowrap
+}
+html[lang="zh"] .navlinks a{text-transform:none;letter-spacing:.09em;font-size:.92rem}
+.navlinks a::after{
+  content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--amber);transition:width .28s
+}
+.navlinks a:hover{color:var(--cream)} .navlinks a:hover::after{width:100%}
+.navright{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.lang{
+  display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(244,239,230,.03)
+}
+.lang button{
+  background:none;border:0;color:var(--muted);font-family:var(--sans);
+  padding:7px 13px;font-size:.76rem;letter-spacing:.09em;cursor:pointer;transition:.22s;font-weight:500
+}
+.lang button.on{background:var(--amber);color:#1a1409;font-weight:600}
+.lang button:not(.on):hover{color:var(--cream)}
+.btn{
+  display:inline-block;background:var(--amber);color:#1a1409;text-decoration:none;
+  padding:11px 22px;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;border:0;cursor:pointer;font-family:var(--sans);transition:.24s;white-space:nowrap
+}
+html[lang="zh"] .btn{text-transform:none;letter-spacing:.12em}
+.btn:hover{background:var(--amber-soft);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--amber);color:var(--amber);background:transparent}
+.menubtn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menubtn span{display:block;width:21px;height:1.5px;background:var(--cream);margin:5px 0;transition:.3s}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:center;overflow:hidden}
+.heroart{position:absolute;inset:0;z-index:0}
+.heroart .glow{
+  position:absolute;border-radius:50%;filter:blur(80px);opacity:.5
+}
+.g1{width:620px;height:620px;background:radial-gradient(circle,#7d3a18 0%,transparent 68%);top:-130px;right:-120px}
+.g2{width:520px;height:520px;background:radial-gradient(circle,#8a6a1c 0%,transparent 68%);bottom:-170px;left:-110px;opacity:.38}
+.grain{position:absolute;inset:0;opacity:.3;pointer-events:none}
+.herogrid{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;width:100%;padding:70px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:11px;color:var(--amber);
+  font-size:.735rem;letter-spacing:.26em;text-transform:uppercase;margin-bottom:24px;font-weight:500
+}
+html[lang="zh"] .eyebrow{text-transform:none;letter-spacing:.3em}
+.eyebrow::before{content:'';width:34px;height:1px;background:var(--amber)}
+.hero h1{font-size:clamp(2.9rem,6.4vw,4.9rem);margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--amber-soft)}
+.lede{font-size:1.085rem;color:var(--cream-dim);max-width:30rem;margin-bottom:34px;font-weight:300}
+.herocta{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:40px}
+.stats{display:flex;gap:38px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-size:1.85rem;color:var(--amber);font-weight:600;line-height:1}
+.stat span{font-size:.735rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:7px;display:block}
+html[lang="zh"] .stat span{text-transform:none;letter-spacing:.17em}
+.herovis{position:relative;aspect-ratio:1/1.1;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.herovis svg{width:100%;height:100%;display:block}
+
+/* ---------- sections ---------- */
+section{padding:104px 0;position:relative}
+.sechead{max-width:40rem;margin-bottom:54px}
+.sechead .eyebrow{margin-bottom:17px}
+.sechead h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:17px}
+.sechead p{color:var(--muted);font-size:1.02rem}
+.alt{background:var(--ink-2)}
+
+/* about */
+.about{display:grid;grid-template-columns:.95fr 1.05fr;gap:58px;align-items:center}
+.aboutvis{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
+.aboutvis svg{width:100%;height:100%;display:block}
+.vals{display:grid;gap:26px;margin-top:34px}
+.val{display:flex;gap:17px;align-items:flex-start}
+.val .ic{
+  width:42px;height:42px;border-radius:11px;background:rgba(217,164,65,.11);
+  border:1px solid rgba(217,164,65,.22);display:grid;place-items:center;flex-shrink:0
+}
+.val .ic svg{width:19px;height:19px;stroke:var(--amber);fill:none;stroke-width:1.5}
+.val h3{font-size:1.1rem;margin-bottom:5px}
+.val p{color:var(--muted);font-size:.925rem}
+
+/* menu */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:42px}
+.filters button{
+  background:transparent;border:1px solid var(--line);color:var(--cream-dim);
+  padding:9px 19px;border-radius:999px;cursor:pointer;font-family:var(--sans);
+  font-size:.8rem;letter-spacing:.055em;transition:.22s;font-weight:400
+}
+.filters button:hover{border-color:var(--amber);color:var(--amber)}
+.filters button.on{background:var(--amber);border-color:var(--amber);color:#1a1409;font-weight:600}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:4px 46px}
+.dish{
+  display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);
+  animation:fade .42s ease both
+}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.dish .thumb{
+  width:62px;height:62px;border-radius:11px;flex-shrink:0;overflow:hidden;border:1px solid var(--line)
+}
+.dish .thumb svg{width:100%;height:100%;display:block}
+.dish .body{flex:1;min-width:0}
+.dline{display:flex;justify-content:space-between;align-items:baseline;gap:13px;margin-bottom:5px}
+.dline h3{font-size:1.085rem;font-weight:600}
+.dline .price{font-family:var(--serif);color:var(--amber);font-size:1.13rem;font-weight:600;flex-shrink:0}
+.dish p{color:var(--muted);font-size:.875rem;line-height:1.55}
+.tags{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.tag{
+  font-size:.655rem;letter-spacing:.11em;text-transform:uppercase;color:var(--amber);
+  border:1px solid rgba(217,164,65,.3);padding:3px 8px;border-radius:4px;font-weight:500
+}
+html[lang="zh"] .tag{text-transform:none;letter-spacing:.14em}
+.tag.v{color:#86b06a;border-color:rgba(134,176,106,.33)}
+.tag.s{color:#c9644a;border-color:rgba(201,100,74,.33)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.gal figure{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:1;position:relative}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:1}
+.gal svg{width:100%;height:100%;display:block;transition:transform .55s}
+.gal figure:hover svg{transform:scale(1.06)}
+.gal figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:15px;font-size:.78rem;color:var(--cream);
+  background:linear-gradient(transparent,rgba(13,12,11,.88));letter-spacing:.05em
+}
+
+/* reserve */
+.rgrid{display:grid;grid-template-columns:.92fr 1.08fr;gap:58px;align-items:start}
+.info{display:grid;gap:27px}
+.irow{display:flex;gap:15px;align-items:flex-start}
+.irow .ic{
+  width:38px;height:38px;border-radius:10px;background:rgba(217,164,65,.1);
+  border:1px solid rgba(217,164,65,.2);display:grid;place-items:center;flex-shrink:0
+}
+.irow .ic svg{width:17px;height:17px;stroke:var(--amber);fill:none;stroke-width:1.5}
+.irow h4{font-size:.73rem;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:500}
+html[lang="zh"] .irow h4{text-transform:none;letter-spacing:.2em}
+.irow p{font-size:.955rem;color:var(--cream-dim)}
+form{background:var(--ink-3);border:1px solid var(--line);border-radius:var(--r);padding:34px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-bottom:17px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+label{font-size:.715rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:500}
+html[lang="zh"] label{text-transform:none;letter-spacing:.16em}
+input,select,textarea{
+  background:rgba(244,239,230,.04);border:1px solid var(--line);border-radius:9px;
+  padding:12px 14px;color:var(--cream);font-family:var(--sans);font-size:.93rem;
+  transition:.22s;width:100%;font-weight:300
+}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--amber);background:rgba(244,239,230,.065)}
+input.bad,select.bad{border-color:var(--rust)}
+select option{background:var(--ink-3);color:var(--cream)}
+textarea{resize:vertical;min-height:84px}
+.err{color:var(--rust);font-size:.775rem;display:none}
+.err.show{display:block}
+form .btn{width:100%;padding:14px;margin-top:7px;font-size:.84rem}
+.ok{
+  display:none;text-align:center;padding:42px 26px
+}
+.ok.show{display:block;animation:fade .45s ease both}
+.ok .mark{
+  width:62px;height:62px;margin:0 auto 20px;border-radius:50%;
+  background:rgba(217,164,65,.13);border:1px solid var(--amber);display:grid;place-items:center
+}
+.ok .mark svg{width:27px;height:27px;stroke:var(--amber);fill:none;stroke-width:2}
+.ok h3{font-size:1.45rem;margin-bottom:11px}
+.ok p{color:var(--muted);font-size:.95rem;margin-bottom:9px}
+.ok .ref{
+  display:inline-block;margin-top:13px;font-family:var(--serif);color:var(--amber);
+  font-size:1.2rem;letter-spacing:.11em;border:1px dashed rgba(217,164,65,.4);padding:9px 19px;border-radius:8px
+}
+
+/* footer */
+footer{background:var(--ink-2);border-top:1px solid var(--line);padding:60px 0 32px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px;margin-bottom:46px}
+.fgrid h5{font-size:.715rem;letter-spacing:.17em;text-transform:uppercase;color:var(--cream);margin-bottom:16px;font-weight:600;font-family:var(--sans)}
+html[lang="zh"] .fgrid h5{text-transform:none;letter-spacing:.2em}
+.fgrid a,.fgrid p{color:var(--muted);text-decoration:none;font-size:.9rem;display:block;margin-bottom:9px;transition:color .2s}
+.fgrid a:hover{color:var(--amber)}
+.fbot{
+  border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;
+  gap:17px;flex-wrap:wrap;color:var(--muted);font-size:.815rem
+}
+.rev{opacity:.0;transform:translateY(22px);transition:opacity .75s ease,transform .75s ease}
+.rev.in{opacity:1;transform:none}
+
+@media(max-width:940px){
+  .herogrid,.about,.rgrid{grid-template-columns:1fr;gap:44px}
+  .herovis{display:none}
+  .aboutvis{aspect-ratio:16/10}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .gal figure:nth-child(1){grid-column:span 2;grid-row:span 1;aspect-ratio:16/9}
+}
+@media(max-width:720px){
+  .navlinks{
+    position:fixed;inset:74px 0 auto 0;background:rgba(13,12,11,.98);flex-direction:column;
+    padding:26px;gap:19px;border-bottom:1px solid var(--line);display:none
+  }
+  .navlinks.open{display:flex}
+  .navlinks a{font-size:1rem}
+  .menubtn{display:block}
+  .nav .btn:not(.lang button){display:none}
+  section{padding:74px 0}
+  .dishes{grid-template-columns:1fr;gap:0}
+  .frow{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .stats{gap:26px}
+  form{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18.5" stroke="#d9a441" stroke-width="1.2"/>
+        <path d="M20 9c-3.6 3.5-5.4 6.6-5.4 9.4 0 3.1 2.4 5.2 5.4 5.2s5.4-2.1 5.4-5.2c0-2.8-1.8-5.9-5.4-9.4z" fill="#d9a441" opacity=".9"/>
+        <path d="M13 27.5c2 1.6 4.4 2.4 7 2.4s5-.8 7-2.4" stroke="#d9a441" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <b data-i="brand">Hearth &amp; Ember</b>
+    </a>
+    <nav class="navlinks" id="nv">
+      <a href="#about" data-i="nav1">Our Story</a>
+      <a href="#menu" data-i="nav2">Menu</a>
+      <a href="#gallery" data-i="nav3">Gallery</a>
+      <a href="#visit" data-i="nav4">Visit</a>
+    </nav>
+    <div class="navright">
+      <div class="lang">
+        <button id="bEN" class="on" onclick="setLang('en')">EN</button>
+        <button id="bZH" onclick="setLang('zh')">中文</button>
+      </div>
+      <a href="#visit" class="btn" data-i="book">Reserve</a>
+      <button class="menubtn" onclick="document.getElementById('nv').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+  <div class="heroart">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <svg class="grain" xmlns="http://www.w3.org/2000/svg">
+      <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/></filter>
+      <rect width="100%" height="100%" filter="url(#n)" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="wrap herogrid">
+    <div>
+      <span class="eyebrow" data-i="hEye">Est. 2019 · Chinatown, Singapore</span>
+      <h1><span data-i="hT1">Fire, smoke,</span><br><em data-i="hT2">and the slow hour.</em></h1>
+      <p class="lede" data-i="hLede">A twelve-seat counter where Sichuan technique meets open-flame cooking. One seating a night. Menu written each morning around what the market gave us.</p>
+      <div class="herocta">
+        <a href="#visit" class="btn" data-i="hCta1">Reserve a seat</a>
+        <a href="#menu" class="btn ghost" data-i="hCta2">See tonight's menu</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>12</b><span data-i="st1">Seats</span></div>
+        <div class="stat"><b>7</b><span data-i="st2">Courses</span></div>
+        <div class="stat"><b>★ 4.9</b><span data-i="st3">1,284 reviews</span></div>
+      </div>
+    </div>
+    <div class="herovis">
+      <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="hv" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2a1a10"/><stop offset="55%" stop-color="#1a1310"/><stop offset="100%" stop-color="#0d0c0b"/>
+          </linearGradient>
+          <radialGradient id="fire" cx="50%" cy="72%" r="46%">
+            <stop offset="0%" stop-color="#f0a93c" stop-opacity=".92"/>
+            <stop offset="42%" stop-color="#b8541f" stop-opacity=".48"/>
+            <stop offset="100%" stop-color="#b8541f" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="440" fill="url(#hv)"/>
+        <ellipse cx="200" cy="318" rx="190" ry="130" fill="url(#fire)"/>
+        <!-- steam -->
+        <g stroke="#e8c47c" fill="none" stroke-linecap="round" opacity=".32">
+          <path d="M168 214c-11-19 11-27 0-46s9-26 2-40" stroke-width="2"/>
+          <path d="M200 206c-12-21 12-29 0-50s10-28 2-43" stroke-width="2.2"/>
+          <path d="M232 214c-11-19 11-27 0-46s9-26 2-40" stroke-width="2"/>
+        </g>
+        <!-- bowl -->
+        <path d="M108 256h184c0 52-41 86-92 86s-92-34-92-86z" fill="#17120e" stroke="#d9a441" stroke-width="1.6"/>
+        <path d="M108 256h184" stroke="#e8c47c" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="200" cy="262" rx="78" ry="15" fill="#8d3b1c" opacity=".72"/>
+        <circle cx="176" cy="261" r="5.5" fill="#d9a441" opacity=".85"/>
+        <circle cx="206" cy="265" r="4.5" fill="#e8c47c" opacity=".75"/>
+        <circle cx="228" cy="259" r="5" fill="#c9644a" opacity=".8"/>
+        <!-- chopsticks -->
+        <path d="M252 180l78-52" stroke="#c9bfae" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        <path d="M262 192l78-52" stroke="#c9bfae" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        <!-- embers -->
+        <g fill="#f0a93c">
+          <circle cx="126" cy="372" r="2.4" opacity=".85"/><circle cx="286" cy="356" r="2" opacity=".65"/>
+          <circle cx="164" cy="398" r="1.7" opacity=".5"/><circle cx="246" cy="392" r="2.2" opacity=".7"/>
+          <circle cx="206" cy="372" r="1.6" opacity=".45"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="alt">
+  <div class="wrap about rev">
+    <div class="aboutvis">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="av" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#241a12"/><stop offset="100%" stop-color="#120f0d"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#av)"/>
+        <!-- counter -->
+        <rect x="34" y="286" width="332" height="15" rx="4" fill="#3a2a1c"/>
+        <rect x="34" y="301" width="332" height="86" fill="#1c1510"/>
+        <!-- hanging lamps -->
+        <g stroke="#d9a441" stroke-width="1" opacity=".6">
+          <line x1="106" y1="0" x2="106" y2="118"/><line x1="200" y1="0" x2="200" y2="96"/><line x1="294" y1="0" x2="294" y2="130"/>
+        </g>
+        <g fill="#d9a441">
+          <path d="M88 118h36l-6 22H94z" opacity=".9"/><path d="M182 96h36l-6 22h-24z" opacity=".9"/><path d="M276 130h36l-6 22h-24z" opacity=".9"/>
+        </g>
+        <g fill="#f0a93c" opacity=".2">
+          <ellipse cx="106" cy="178" rx="48" ry="56"/><ellipse cx="200" cy="156" rx="48" ry="56"/><ellipse cx="294" cy="190" rx="48" ry="56"/>
+        </g>
+        <!-- seated figures -->
+        <g fill="#2e241a">
+          <circle cx="92" cy="246" r="17"/><rect x="72" y="266" width="40" height="30" rx="9"/>
+          <circle cx="172" cy="240" r="17"/><rect x="152" y="260" width="40" height="30" rx="9"/>
+          <circle cx="252" cy="246" r="17"/><rect x="232" y="266" width="40" height="30" rx="9"/>
+          <circle cx="328" cy="242" r="17"/><rect x="308" y="262" width="40" height="30" rx="9"/>
+        </g>
+        <!-- flame at pass -->
+        <ellipse cx="200" cy="300" rx="62" ry="12" fill="#b8541f" opacity=".45"/>
+        <path d="M200 268c-8 11-13 18-13 25 0 8 6 13 13 13s13-5 13-13c0-7-5-14-13-25z" fill="#f0a93c" opacity=".88"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow" data-i="aEye">Our Story</span>
+      <h2 data-i="aT">Twelve seats, one fire, no second sitting.</h2>
+      <p style="color:var(--cream-dim);font-size:1.02rem" data-i="aP">Chef Lin Wei-Chen cooked eighteen years across Chengdu and Taipei before opening a room barely wider than a corridor. Everything is cooked over charcoal within arm's reach of the guest. Nothing is plated out of sight.</p>
+      <div class="vals">
+        <div class="val">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2c-3 4-5 6.5-5 9a5 5 0 0010 0c0-2.5-2-5-5-9z"/></svg></div>
+          <div><h3 data-i="v1t">Live fire only</h3><p data-i="v1p">No induction, no gas. Binchotan charcoal and a wood-fired hearth, lit at 3pm daily.</p></div>
+        </div>
+        <div class="val">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h10"/></svg></div>
+          <div><h3 data-i="v2t">Written each morning</h3><p data-i="v2p">The menu is set after the 6am market run. We print it at 4pm. It is never the same twice.</p></div>
+        </div>
+        <div class="val">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><h3 data-i="v3t">One seating, 7pm</h3><p data-i="v3p">Everyone starts together and finishes together. Expect to be with us about three hours.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sechead rev">
+      <span class="eyebrow" data-i="mEye">Tonight's Menu</span>
+      <h2 data-i="mT">Written this morning.</h2>
+      <p data-i="mP">Seven courses, served in order. Dietary needs accommodated with 48 hours' notice.</p>
+    </div>
+    <div class="filters rev" id="filters"></div>
+    <div class="dishes" id="dishes"></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="alt">
+  <div class="wrap">
+    <div class="sechead rev">
+      <span class="eyebrow" data-i="gEye">The Room</span>
+      <h2 data-i="gT">Barely wider than a corridor.</h2>
+    </div>
+    <div class="gal rev" id="gal"></div>
+  </div>
+</section>
+
+<!-- ============ RESERVE ============ -->
+<section id="visit">
+  <div class="wrap">
+    <div class="sechead rev">
+      <span class="eyebrow" data-i="rEye">Reservations</span>
+      <h2 data-i="rT">Book your seat.</h2>
+      <p data-i="rP">Bookings open 30 days ahead. We hold four seats for same-day walk-ins from 6pm.</p>
+    </div>
+    <div class="rgrid">
+      <div class="info rev">
+        <div class="irow">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><h4 data-i="i1t">Address</h4><p data-i="i1p">47 Keong Saik Road, #01-02<br>Singapore 089145</p></div>
+        </div>
+        <div class="irow">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><h4 data-i="i2t">Hours</h4><p data-i="i2p">Tuesday – Saturday, one seating at 7:00pm<br>Closed Sunday &amp; Monday</p></div>
+        </div>
+        <div class="irow">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
+          <div><h4 data-i="i3t">Contact</h4><p>hello@hearthember.sg<br>+65 6221 8847</p></div>
+        </div>
+        <div class="irow">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.4.8-4.7 4.3 1.3 6.3L12 17l-5.6 3 1.3-6.3L3 9.4l6.4-.8z"/></svg></div>
+          <div><h4 data-i="i4t">Good to know</h4><p data-i="i4p">S$188 per person, set menu. 48-hour cancellation. Children 12+.</p></div>
+        </div>
+      </div>
+
+      <div class="rev">
+        <form id="rf" novalidate>
+          <div class="frow">
+            <div class="f"><label data-i="f1" for="nm">Full name</label><input id="nm" type="text" autocomplete="name"><span class="err" id="e_nm"></span></div>
+            <div class="f"><label data-i="f2" for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel"><span class="err" id="e_ph"></span></div>
+            <div class="f"><label data-i="f3" for="dt">Date</label><input id="dt" type="date"><span class="err" id="e_dt"></span></div>
+            <div class="f"><label data-i="f4" for="pp">Guests</label>
+              <select id="pp">
+                <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+              </select>
+            </div>
+            <div class="f full"><label data-i="f5" for="nt">Dietary notes <span style="opacity:.55" data-i="f5o">(optional)</span></label><textarea id="nt"></textarea></div>
+          </div>
+          <button type="submit" class="btn" data-i="f6">Request reservation</button>
+        </form>
+        <div class="ok" id="ok">
+          <div class="mark"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7.5"/></svg></div>
+          <h3 data-i="okT">Request received</h3>
+          <p data-i="okP">We confirm every booking by phone within 12 hours. If you don't hear from us, please call.</p>
+          <div class="ref" id="ref"></div>
+          <p style="margin-top:22px"><button class="btn ghost" onclick="resetForm()" data-i="okB">Make another booking</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:15px">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18.5" stroke="#d9a441" stroke-width="1.2"/>
+            <path d="M20 9c-3.6 3.5-5.4 6.6-5.4 9.4 0 3.1 2.4 5.2 5.4 5.2s5.4-2.1 5.4-5.2c0-2.8-1.8-5.9-5.4-9.4z" fill="#d9a441" opacity=".9"/>
+          </svg>
+          <b data-i="brand">Hearth &amp; Ember</b>
+        </a>
+        <p data-i="fTag">A twelve-seat counter in Chinatown. Live fire, written daily.</p>
+      </div>
+      <div><h5 data-i="fc1">Visit</h5><a href="#visit" data-i="fl1">Reservations</a><a href="#menu" data-i="fl2">Menu</a><a href="#gallery" data-i="fl3">Gallery</a></div>
+      <div><h5 data-i="fc2">About</h5><a href="#about" data-i="fl4">Our story</a><a href="#about" data-i="fl5">The team</a><a href="#about" data-i="fl6">Press</a></div>
+      <div><h5 data-i="fc3">Follow</h5><a href="#top">Instagram</a><a href="#top">小红书</a><a href="#top">Facebook</a></div>
+    </div>
+    <div class="fbot">
+      <span data-i="fCopy">© 2026 Hearth &amp; Ember. All rights reserved.</span>
+      <span data-i="fDemo">Demo site — design &amp; build sample</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------------- data ---------------- */
+const CATS=[
+ {id:'all', en:'All',        zh:'全部'},
+ {id:'open',en:'Openers',    zh:'开胃'},
+ {id:'fire',en:'From the fire',zh:'炭火'},
+ {id:'main',en:'Mains',      zh:'主菜'},
+ {id:'swt', en:'Sweet',      zh:'甜品'}
+];
+const DISHES=[
+ {c:'open',p:'18',en:['Smoked eggplant, black vinegar','Charred over binchotan, chilled, dressed with aged Zhenjiang vinegar and sesame.'],zh:['烟熏茄子 · 陈醋','炭火慢烤后冷却，佐以镇江陈醋与芝麻。'],t:['v'],g:1},
+ {c:'open',p:'22',en:['Cold chicken, Sichuan pepper oil','Poached, rested overnight, sliced thin under green peppercorn oil.'],zh:['口水鸡 · 花椒油','浸煮后冷藏一夜，薄切，淋青花椒油。'],t:['s'],g:2},
+ {c:'open',p:'16',en:['Pickled radish, perilla','Three-day pickle, shiso, toasted rice.'],zh:['紫苏泡萝卜','三日腌渍，紫苏，炒米。'],t:['v'],g:3},
+ {c:'fire',p:'34',en:['Hearth-grilled prawn, chilli butter','Head-on tiger prawn, split and grilled shell-down, fermented chilli butter.'],zh:['炭烤虎虾 · 辣味黄油','带头虎虾对剖，壳朝下炙烤，发酵辣椒黄油。'],t:['s'],g:4},
+ {c:'fire',p:'29',en:['Charred leek, walnut, aged soy','Whole leeks buried in embers until collapsing, peeled at the counter.'],zh:['炭烧大葱 · 核桃 · 陈年酱油','整根大葱埋入炭灰烤至软烂，案前现剥。'],t:['v'],g:5},
+ {c:'fire',p:'38',en:['Quail, cumin, burnt honey','Deboned, lacquered, finished directly over the coals.'],zh:['孜然鹌鹑 · 焦蜜','去骨上釉，炭火直烤收汁。'],t:[],g:6},
+ {c:'main',p:'62',en:['Dry-aged duck, 21 days','Aged in-house, carved tableside, served with fermented plum and steamed buns.'],zh:['二十一日熟成鸭','店内熟成，案前片鸭，配发酵梅子与荷叶饼。'],t:[],g:7},
+ {c:'main',p:'54',en:['Mapo, aged beef fat, hand-torn tofu','Our version — no minced pork, aged beef fat and three chillies.'],zh:['麻婆豆腐 · 陈年牛油','本店做法——不用肉末，陈年牛油与三种辣椒。'],t:['s'],g:8},
+ {c:'main',p:'46',en:['Clay pot rice, cured sausage','Cooked to order in a single pot, 25 minutes, scraped crisp from the base.'],zh:['腊味煲仔饭','单锅现做，二十五分钟，锅底焦香。'],t:[],g:9},
+ {c:'swt', p:'16',en:['Black sesame, burnt caramel','Stone-ground sesame, caramel taken dark, sea salt.'],zh:['黑芝麻 · 焦糖','石磨芝麻，深色焦糖，海盐。'],t:['v'],g:10},
+ {c:'swt', p:'14',en:['Osmanthus, pear, rice wine','Poached pear, osmanthus syrup, chilled rice wine.'],zh:['桂花 · 雪梨 · 米酒','糖水雪梨，桂花蜜，冰镇米酒。'],t:['v'],g:11}
+];
+const GAL=[
+ {en:'The counter at 6:40pm',zh:'傍晚六点四十的吧台',g:1},
+ {en:'Binchotan, lit at 3pm',zh:'下午三点点燃的白炭',g:4},
+ {en:'Tonight’s menu, printed',zh:'今晚的菜单',g:7},
+ {en:'Keong Saik Road',zh:'恭锡路',g:9},
+ {en:'The pass',zh:'出菜口',g:5}
+];
+const SW=['#2a1a10','#3a2416','#241a12','#32200f','#1f1812','#3c2a18','#2e1f14','#22180f','#372313','#281c12','#301f12'];
+function art(g,w,h){
+ const a=SW[(g-1)%SW.length], b=SW[(g+3)%SW.length];
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="q${g}" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0%" stop-color="${a}"/><stop offset="100%" stop-color="${b}"/></linearGradient>
+  <radialGradient id="r${g}" cx="${38+(g*7)%34}%" cy="${34+(g*11)%32}%" r="56%">
+  <stop offset="0%" stop-color="#f0a93c" stop-opacity="${0.2+((g*7)%5)/22}"/>
+  <stop offset="100%" stop-color="#f0a93c" stop-opacity="0"/></radialGradient></defs>
+  <rect width="${w}" height="${h}" fill="url(#q${g})"/>
+  <rect width="${w}" height="${h}" fill="url(#r${g})"/>
+  <circle cx="${w*(0.3+((g*13)%40)/100)}" cy="${h*(0.42+((g*17)%34)/100)}" r="${w*0.2}" fill="#d9a441" opacity="${0.07+((g*3)%4)/42}"/>
+  <circle cx="${w*(0.62+((g*7)%26)/100)}" cy="${h*(0.56+((g*5)%28)/100)}" r="${w*0.13}" fill="#c9644a" opacity="${0.08+((g*5)%4)/40}"/>
+  <path d="M0 ${h*0.74} Q ${w*0.3} ${h*(0.6+((g*9)%18)/100)} ${w*0.56} ${h*0.72} T ${w} ${h*0.68} V ${h} H 0 Z" fill="#0d0c0b" opacity=".4"/>
+ </svg>`;
+}
+
+/* ---------------- i18n ---------------- */
+const T={
+ en:{brand:'Hearth &amp; Ember',nav1:'Our Story',nav2:'Menu',nav3:'Gallery',nav4:'Visit',book:'Reserve',
+  hEye:'Est. 2019 · Chinatown, Singapore',hT1:'Fire, smoke,',hT2:'and the slow hour.',
+  hLede:'A twelve-seat counter where Sichuan technique meets open-flame cooking. One seating a night. Menu written each morning around what the market gave us.',
+  hCta1:'Reserve a seat',hCta2:'See tonight’s menu',st1:'Seats',st2:'Courses',st3:'1,284 reviews',
+  aEye:'Our Story',aT:'Twelve seats, one fire, no second sitting.',
+  aP:'Chef Lin Wei-Chen cooked eighteen years across Chengdu and Taipei before opening a room barely wider than a corridor. Everything is cooked over charcoal within arm’s reach of the guest. Nothing is plated out of sight.',
+  v1t:'Live fire only',v1p:'No induction, no gas. Binchotan charcoal and a wood-fired hearth, lit at 3pm daily.',
+  v2t:'Written each morning',v2p:'The menu is set after the 6am market run. We print it at 4pm. It is never the same twice.',
+  v3t:'One seating, 7pm',v3p:'Everyone starts together and finishes together. Expect to be with us about three hours.',
+  mEye:'Tonight’s Menu',mT:'Written this morning.',mP:'Seven courses, served in order. Dietary needs accommodated with 48 hours’ notice.',
+  gEye:'The Room',gT:'Barely wider than a corridor.',
+  rEye:'Reservations',rT:'Book your seat.',rP:'Bookings open 30 days ahead. We hold four seats for same-day walk-ins from 6pm.',
+  i1t:'Address',i1p:'47 Keong Saik Road, #01-02<br>Singapore 089145',
+  i2t:'Hours',i2p:'Tuesday – Saturday, one seating at 7:00pm<br>Closed Sunday &amp; Monday',
+  i3t:'Contact',i4t:'Good to know',i4p:'S$188 per person, set menu. 48-hour cancellation. Children 12+.',
+  f1:'Full name',f2:'Phone',f3:'Date',f4:'Guests',f5:'Dietary notes',f5o:'(optional)',f6:'Request reservation',
+  okT:'Request received',okP:'We confirm every booking by phone within 12 hours. If you don’t hear from us, please call.',okB:'Make another booking',
+  fTag:'A twelve-seat counter in Chinatown. Live fire, written daily.',
+  fc1:'Visit',fc2:'About',fc3:'Follow',fl1:'Reservations',fl2:'Menu',fl3:'Gallery',fl4:'Our story',fl5:'The team',fl6:'Press',
+  fCopy:'© 2026 Hearth &amp; Ember. All rights reserved.',fDemo:'Demo site — design &amp; build sample',
+  eName:'Please enter your name',ePhone:'Please enter a valid phone number',eDate:'Please choose a date',ePast:'Please choose a future date',
+  eMon:'We are closed Sunday and Monday'},
+ zh:{brand:'炉焰',nav1:'关于我们',nav2:'菜单',nav3:'空间',nav4:'预订',book:'预订',
+  hEye:'2019年创立 · 新加坡牛车水',hT1:'炭火、烟气，',hT2:'与慢下来的时光。',
+  hLede:'十二个座位的吧台，川菜技法遇上明火烹调。每晚仅一轮。菜单依当日市场所得，每早重新拟定。',
+  hCta1:'预订座位',hCta2:'查看今晚菜单',st1:'座位',st2:'道菜',st3:'1,284 条评价',
+  aEye:'关于我们',aT:'十二个座位，一炉火，不设第二轮。',
+  aP:'主厨林伟宸在成都与台北掌勺十八年，而后开了这间比走廊宽不了多少的小店。所有菜都在客人伸手可及之处以炭火烹成，没有一道是在看不见的地方装盘的。',
+  v1t:'只用明火',v1p:'不用电磁炉，不用燃气。白炭与柴烧炉灶，每日下午三点生火。',
+  v2t:'每早重写',v2p:'清晨六点走完市场才定菜单，下午四点付印。从不重复。',
+  v3t:'每晚一轮，七点',v3p:'所有客人同时开席、同时结束。用餐约三小时。',
+  mEye:'今晚菜单',mT:'今早写就。',mP:'七道菜，依序呈上。特殊饮食需求请提前四十八小时告知。',
+  gEye:'空间',gT:'比走廊宽不了多少。',
+  rEye:'预订',rT:'预订您的座位。',rP:'可预订三十天内座位。每日六点起保留四个现场候位。',
+  i1t:'地址',i1p:'恭锡路47号 #01-02<br>新加坡 089145',
+  i2t:'营业时间',i2p:'周二至周六，每晚七点一轮<br>周日、周一休息',
+  i3t:'联系方式',i4t:'温馨提示',i4p:'每位 S$188，固定套餐。需提前四十八小时取消。十二岁以上。',
+  f1:'姓名',f2:'联系电话',f3:'日期',f4:'人数',f5:'饮食忌口',f5o:'（选填）',f6:'提交预订申请',
+  okT:'已收到您的申请',okP:'我们会在十二小时内电话确认每一笔预订。若未收到来电，烦请致电我们。',okB:'再订一次',
+  fTag:'牛车水的十二座小店。明火烹调，每日新写。',
+  fc1:'预订',fc2:'关于',fc3:'关注我们',fl1:'预订',fl2:'菜单',fl3:'空间',fl4:'我们的故事',fl5:'团队',fl6:'媒体报道',
+  fCopy:'© 2026 炉焰 版权所有。',fDemo:'演示站点 — 设计与开发样例',
+  eName:'请填写姓名',ePhone:'请填写有效的联系电话',eDate:'请选择日期',ePast:'请选择今天之后的日期',
+  eMon:'周日与周一休息'}
+};
+let L='en', CAT='all';
+
+function setLang(l){
+ L=l;
+ document.documentElement.lang = (l==='zh'?'zh':'en');
+ document.getElementById('bEN').classList.toggle('on',l==='en');
+ document.getElementById('bZH').classList.toggle('on',l==='zh');
+ document.querySelectorAll('[data-i]').forEach(function(el){
+   var k=el.getAttribute('data-i'); if(T[l][k]!==undefined) el.innerHTML=T[l][k];
+ });
+ document.title = (l==='zh') ? '炉焰 Hearth & Ember — 双语餐厅网站演示'
+                             : 'Hearth & Ember 炉焰 — Bilingual Restaurant Website Demo';
+ renderFilters(); renderDishes(); renderGal();
+ try{localStorage.setItem('he_lang',l)}catch(e){}
+}
+function renderFilters(){
+ document.getElementById('filters').innerHTML = CATS.map(function(c){
+   return '<button class="'+(CAT===c.id?'on':'')+'" onclick="setCat(\''+c.id+'\')">'+c[L]+'</button>';
+ }).join('');
+}
+function setCat(c){ CAT=c; renderFilters(); renderDishes(); }
+function renderDishes(){
+ var list = DISHES.filter(function(d){return CAT==='all'||d.c===CAT;});
+ var TL={v:{en:'Vegetarian',zh:'素'},s:{en:'Spicy',zh:'辣'}};
+ document.getElementById('dishes').innerHTML = list.map(function(d,i){
+   var txt=d[L];
+   var tags=(d.t||[]).map(function(t){return '<span class="tag '+t+'">'+TL[t][L]+'</span>';}).join('');
+   return '<div class="dish" style="animation-delay:'+(i*0.035)+'s">'
+     +'<div class="thumb">'+art(d.g,62,62)+'</div>'
+     +'<div class="body"><div class="dline"><h3>'+txt[0]+'</h3><span class="price">$'+d.p+'</span></div>'
+     +'<p>'+txt[1]+'</p>'+(tags?'<div class="tags">'+tags+'</div>':'')+'</div></div>';
+ }).join('');
+}
+function renderGal(){
+ document.getElementById('gal').innerHTML = GAL.map(function(x,i){
+   var w=(i===0?600:300), h=(i===0?600:300);
+   return '<figure>'+art(x.g,w,h)+'<figcaption>'+x[L]+'</figcaption></figure>';
+ }).join('');
+}
+
+/* ---------------- form ---------------- */
+function showErr(id,msg){
+ var i=document.getElementById(id), e=document.getElementById('e_'+id);
+ i.classList.add('bad'); e.textContent=msg; e.classList.add('show');
+}
+function clearErr(id){
+ var i=document.getElementById(id), e=document.getElementById('e_'+id);
+ i.classList.remove('bad'); e.classList.remove('show');
+}
+document.getElementById('rf').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ ['nm','ph','dt'].forEach(clearErr);
+ var ok=true, t=T[L];
+ var nm=document.getElementById('nm').value.trim();
+ var ph=document.getElementById('ph').value.trim();
+ var dt=document.getElementById('dt').value;
+ if(nm.length<2){ showErr('nm',t.eName); ok=false; }
+ if(ph.replace(/[^0-9]/g,'').length<7){ showErr('ph',t.ePhone); ok=false; }
+ if(!dt){ showErr('dt',t.eDate); ok=false; }
+ else{
+   var d=new Date(dt+'T00:00:00'), today=new Date(); today.setHours(0,0,0,0);
+   if(d<today){ showErr('dt',t.ePast); ok=false; }
+   else if(d.getDay()===0||d.getDay()===1){ showErr('dt',t.eMon); ok=false; }
+ }
+ if(!ok) return;
+ var ref='HE-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')
+        +String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
+ document.getElementById('ref').textContent=ref;
+ document.getElementById('rf').style.display='none';
+ document.getElementById('ok').classList.add('show');
+ document.getElementById('ok').scrollIntoView({behavior:'smooth',block:'center'});
+});
+function resetForm(){
+ document.getElementById('rf').reset();
+ document.getElementById('rf').style.display='';
+ document.getElementById('ok').classList.remove('show');
+ ['nm','ph','dt'].forEach(clearErr);
+}
+
+/* ---------------- chrome ---------------- */
+addEventListener('scroll',function(){
+ document.getElementById('hd').classList.toggle('stuck',scrollY>12);
+});
+var io=new IntersectionObserver(function(es){
+ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(e){io.observe(e)});
+document.querySelectorAll('.navlinks a').forEach(function(a){
+ a.addEventListener('click',function(){document.getElementById('nv').classList.remove('open')});
+});
+(function(){
+ var d=new Date(); d.setDate(d.getDate()+3);
+ var el=document.getElementById('dt');
+ el.value=d.toISOString().slice(0,10);
+ el.min=new Date().toISOString().slice(0,10);
+ var mx=new Date(); mx.setDate(mx.getDate()+30); el.max=mx.toISOString().slice(0,10);
+ var saved=null; try{saved=localStorage.getItem('he_lang')}catch(e){}
+ setLang(saved==='zh'?'zh':'en');
+})();
+</script>
+</body>
+</html>
